@@ -1,0 +1,15 @@
+{
+  "name": "free-music-freebies-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A curated, printable directory of legal free sheet music, public-domain method books, sight-reading drills, and practice tools.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "serve": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

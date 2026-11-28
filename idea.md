@@ -1,0 +1,6 @@
+Problem: A volunteer church pianist preparing Sunday's prelude needs a legal public-domain hymn score and a printable practice log, but search results are dominated by modern copyrighted arrangements and pages that do not state reuse terms.
+Who: Volunteer church musicians, piano students, and independent teachers in the United States who need free, shareable music without a licensing budget.
+Today: They search Google, Pinterest, and YouTube, download whatever PDF appears, then worry after printing whether the arrangement can be copied for the choir or kept in a church binder; the uncertainty wastes rehearsal time and creates copyright risk.
+Alternatives: IMSLP is vast but overwhelming for beginners and does not walk a musician through copyright checks; Mutopia offers clean public-domain and Creative Commons editions but has a narrower catalog and no church-service workflow, verification checklist, or practice planning.
+Why this wins: A small curated directory records copyright status, instrument, difficulty, and print format for every entry, then pairs that catalog with a pre-share verification checklist and printable practice log so a musician can go from search to legal, usable paper in minutes.
+VERDICT: BUILD

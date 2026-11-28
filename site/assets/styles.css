@@ -1,0 +1,1076 @@
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f2eadb;
+  --ink: #1d2a23;
+  --ink-soft: #4d5a51;
+  --green: #214f3c;
+  --green-deep: #16382a;
+  --rust: #b4512c;
+  --rust-dark: #8f3d20;
+  --gold: #d4a54c;
+  --line: #d8cdb9;
+  --white: #fffdf8;
+  --shadow: 0 16px 40px rgba(42, 35, 23, 0.1);
+  --radius: 18px;
+  --radius-small: 10px;
+  --max: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--rust-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+}
+
+h3 {
+  font-size: 1.28rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  background: var(--green-deep);
+  color: var(--white);
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.site-header {
+  width: min(var(--max), calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1.2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: var(--green);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+  font-size: 1.25rem;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem 1.15rem;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.site-header nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+  color: var(--green);
+  border-bottom-color: var(--gold);
+}
+
+main {
+  width: min(var(--max), calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--rust-dark);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 68ch;
+  color: var(--ink-soft);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.button:hover {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--green);
+}
+
+.button-secondary:hover {
+  background: var(--green);
+  color: var(--white);
+}
+
+.hero {
+  position: relative;
+  margin: 2.5rem 0 4rem;
+  padding: clamp(2rem, 6vw, 5.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 8px);
+  background:
+    radial-gradient(circle at 88% 16%, rgba(212, 165, 76, 0.32), transparent 30%),
+    radial-gradient(circle at 78% 80%, rgba(180, 81, 44, 0.16), transparent 34%),
+    linear-gradient(135deg, #fffdf7 0%, #f4ebda 100%);
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "𝄞";
+  position: absolute;
+  right: -0.15em;
+  bottom: -0.36em;
+  color: rgba(33, 79, 60, 0.09);
+  font-family: Georgia, serif;
+  font-size: clamp(14rem, 36vw, 30rem);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  max-width: 10ch;
+  color: var(--green-deep);
+}
+
+.hero .lede {
+  max-width: 56ch;
+}
+
+.hero-actions,
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.hero-note {
+  max-width: 62ch;
+  margin: 1.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.quick-paths,
+.featured,
+.guide-list,
+.catalog-section,
+.catalog-note {
+  margin: 4rem 0;
+}
+
+.section-heading {
+  max-width: 74ch;
+  margin-bottom: 1.8rem;
+}
+
+.section-heading p:last-child {
+  color: var(--ink-soft);
+}
+
+.path-grid,
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.path-card,
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+}
+
+.path-card:hover,
+.guide-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.path-number {
+  color: var(--rust);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.path-card h3 {
+  margin-top: 1.3rem;
+}
+
+.path-card p,
+.guide-card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.path-link {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--green);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.path-link::after {
+  content: " →";
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.resource-card[hidden] {
+  display: none;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.pill,
+.difficulty {
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pill {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  color: var(--green);
+}
+
+.difficulty {
+  color: var(--rust-dark);
+  text-align: right;
+}
+
+.resource-card h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.3rem;
+}
+
+.resource-card h3 a {
+  color: var(--green-deep);
+  text-decoration: none;
+}
+
+.resource-card h3 a:hover {
+  color: var(--rust-dark);
+  text-decoration: underline;
+}
+
+.external-mark {
+  display: inline-block;
+  margin-left: 0.3rem;
+  color: var(--rust);
+  font-size: 0.8em;
+}
+
+.best-for {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.facts div {
+  min-width: 0;
+}
+
+.facts dt {
+  color: var(--rust-dark);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.check-first {
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid var(--gold);
+  background: #fcf7e9;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.check-first strong {
+  color: var(--ink);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.tags span {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+.tools-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 3rem;
+  margin: 4rem 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+.tools-panel .eyebrow {
+  color: var(--gold);
+}
+
+.tools-panel h2 {
+  color: var(--white);
+}
+
+.tools-panel p {
+  color: #dce8df;
+}
+
+.tools-panel .button {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--green-deep);
+}
+
+.tools-panel .button:hover {
+  border-color: var(--white);
+  background: var(--white);
+}
+
+.tools-panel .button-secondary {
+  background: transparent;
+  color: var(--paper);
+}
+
+.tools-panel .button-secondary:hover {
+  background: var(--paper);
+  color: var(--green-deep);
+}
+
+.paper-preview {
+  position: relative;
+  min-height: 230px;
+  padding: 1.4rem;
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  transform: rotate(1.5deg);
+}
+
+.paper-preview::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 2px;
+  background: var(--rust);
+}
+
+.paper-lines {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.4rem;
+}
+
+.paper-lines span {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: #e8e0d2;
+}
+
+.paper-lines span:nth-child(2) {
+  width: 82%;
+}
+
+.paper-lines span:nth-child(3) {
+  width: 92%;
+}
+
+.paper-lines span:nth-child(4) {
+  width: 70%;
+}
+
+.paper-lines span:nth-child(5) {
+  width: 86%;
+}
+
+.paper-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+}
+
+.paper-tabs span {
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px 4px 0 0;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.guide-grid-large .guide-card {
+  min-height: 320px;
+  padding: 1.8rem;
+}
+
+.guide-meta {
+  color: var(--rust-dark);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-card h3,
+.guide-card h2 {
+  margin-top: 1rem;
+  color: var(--green-deep);
+  font-size: 1.45rem;
+}
+
+.guide-audience {
+  margin-top: auto;
+  color: var(--rust-dark) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+}
+
+.scope {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 2rem;
+  margin: 4rem 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.scope p {
+  color: var(--ink-soft);
+}
+
+.page-intro {
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-intro h1 {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+}
+
+.catalog-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -1rem;
+  padding: 1rem;
+  background: rgba(251, 247, 238, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#catalog-search {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0.5rem;
+}
+
+.filter-button {
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-button span {
+  color: var(--rust-dark);
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.filter-button.is-active span,
+.filter-button:hover span {
+  color: var(--gold);
+}
+
+.result-count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.catalog-section {
+  padding-top: 2rem;
+}
+
+.catalog-section + .catalog-section {
+  border-top: 1px solid var(--line);
+}
+
+.empty-state {
+  margin: 3rem 0;
+  padding: 2rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.catalog-note {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.catalog-note h2 {
+  font-size: 1.5rem;
+}
+
+.guide-page,
+.printable-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.breadcrumb {
+  margin-bottom: 2rem;
+  color: var(--ink-soft);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.breadcrumb a {
+  color: var(--rust-dark);
+}
+
+.guide-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-header h1 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.prose {
+  max-width: 72ch;
+  margin: 2.5rem auto 0;
+}
+
+.prose h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  padding-top: 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.prose h3 {
+  margin-top: 1.8rem;
+  font-size: 1.18rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.35rem;
+}
+
+.prose li {
+  margin-bottom: 0.55rem;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--gold);
+  background: #fcf7e9;
+  color: var(--ink-soft);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose code {
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  background: var(--paper-deep);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: var(--radius-small);
+  background: var(--green-deep);
+  color: var(--paper);
+}
+
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.prose hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--paper-deep);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.guide-tools,
+.print-hint {
+  margin-top: 3rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.guide-tools h2 {
+  font-size: 1.2rem;
+}
+
+.guide-tools p,
+.print-hint p {
+  margin-bottom: 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.printable-content {
+  max-width: none;
+  margin-top: 1rem;
+}
+
+.printable-content h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.printable-content table {
+  font-size: 0.8rem;
+}
+
+.printable-content td {
+  min-height: 2.2rem;
+}
+
+.site-footer {
+  width: min(var(--max), calc(100% - 2.5rem));
+  margin: 4rem auto 0;
+  padding: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.5rem;
+}
+
+.site-footer strong {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-header nav {
+    justify-content: flex-start;
+  }
+
+  .path-grid,
+  .guide-grid,
+  .card-grid,
+  .tools-panel,
+  .scope,
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-panel {
+    gap: 1.5rem;
+  }
+
+  .paper-preview {
+    transform: none;
+  }
+
+  .catalog-controls {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 17px;
+  }
+
+  .site-header,
+  main,
+  .site-footer {
+    width: min(var(--max), calc(100% - 1.4rem));
+  }
+
+  .brand-text {
+    font-size: 0.95rem;
+  }
+
+  .site-header nav {
+    gap: 0.25rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    margin-top: 1.4rem;
+    padding: 1.5rem;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .card-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .difficulty {
+    text-align: left;
+  }
+
+  .catalog-controls {
+    margin: 0 -0.7rem;
+    padding: 0.8rem 0.7rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .breadcrumb,
+  .no-print,
+  .print-hint,
+  .guide-tools,
+  .hero-actions,
+  .catalog-controls,
+  .empty-state {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    margin: 0;
+  }
+
+  .printable-page,
+  .guide-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .printable-content,
+  .prose {
+    max-width: none;
+    margin: 0;
+  }
+
+  .printable-content h1 {
+    font-size: 20pt;
+  }
+
+  .printable-content h2 {
+    font-size: 14pt;
+  }
+
+  .printable-content table {
+    font-size: 8.5pt;
+  }
+
+  .printable-content th,
+  .printable-content td {
+    padding: 4pt 5pt;
+  }
+
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+  }
+
+  .prose table,
+  .prose blockquote {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
